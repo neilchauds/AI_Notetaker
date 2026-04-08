@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic AI Notetaker MVP</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Academic AI Notetaker MVP</h1>
+        <p>Upload a textbook, capture lecture speech, and generate grounded live notes.</p>
+      </header>
+
+      <section class="card">
+        <h2>1. Textbook Context</h2>
+        <div class="row">
+          <input id="pdfFile" type="file" accept="application/pdf" />
+          <button id="uploadBtn">Upload PDF</button>
+          <button id="statusBtn">Refresh Status</button>
+        </div>
+        <p id="textbookStatus">No textbook indexed.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Live Lecture</h2>
+        <div class="row">
+          <button id="startBtn">Start Mic Capture</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="resetBtn">Reset Lecture</button>
+          <button id="manualSummaryBtn">Refresh Summary</button>
+        </div>
+        <p class="muted">Uses browser speech recognition for rudimentary real-time transcription.</p>
+        <label for="manualChunk">Manual transcript chunk (fallback):</label>
+        <textarea id="manualChunk" rows="3" placeholder="Paste or type transcript text here..."></textarea>
+        <button id="sendChunkBtn">Send Chunk</button>
+        <h3>Recent Transcript</h3>
+        <pre id="transcriptView"></pre>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>3. Live Summary</h2>
+          <p id="summaryView">No summary yet.</p>
+          <h3>Key Points</h3>
+          <ul id="pointsView"></ul>
+        </div>
+        <div>
+          <h2>Retrieved Textbook Context</h2>
+          <ul id="contextView"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Review Mode</h2>
+        <button id="reviewBtn">Generate Review Snapshot</button>
+        <pre id="reviewView"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
